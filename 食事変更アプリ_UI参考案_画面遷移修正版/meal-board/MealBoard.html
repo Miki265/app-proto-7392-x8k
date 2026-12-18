@@ -1,0 +1,1400 @@
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食事変更アプリ — 食事形態・アレルギー管理</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3A5A47',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5FADF',
+        'on-primary-container': '#173625',
+        'primary-soft': '#52735E',
+        'on-primary-soft': '#FFFFFF',
+        'secondary': '#96482E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBD0',
+        'on-secondary-container': '#5A1B06',
+        'tertiary': '#72484A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDADA',
+        'on-tertiary-container': '#4A2628',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3000',
+        'pending': '#B45309',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#FFE6C7',
+        'on-pending-container': '#6B2F00',
+        'info': '#1D5E8C',
+        'on-info': '#FFFFFF',
+        'info-container': '#D8EEFF',
+        'on-info-container': '#0B3A5C',
+        'background': '#FFF8EF',
+        'on-background': '#1E1B14',
+        'surface': '#FFF8EF',
+        'surface-dim': '#E0D9CD',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF3E7',
+        'surface-container': '#F4EDE1',
+        'surface-container-high': '#EEE7DB',
+        'surface-container-highest': '#E9E2D6',
+        'on-surface': '#1E1B14',
+        'on-surface-variant': '#4A463E',
+        'outline': '#727973',
+        'outline-variant': '#D5CEC2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Zen Maru Gothic"', 'sans-serif'],
+        'headline': ['"Zen Maru Gothic"', 'sans-serif'],
+        'title': ['"Noto Sans JP"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Noto Sans JP"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Source+Code+Pro:wght@600&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand & Date -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">soup_kitchen</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">食事変更アプリ</h1>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">介護・厨房 共有ボード</p>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-gutter-xs bg-surface-container-lowest border border-outline-variant rounded-full px-gutter-sm py-gutter-xs">
+            <button type="button" id="prev-date-btn" aria-label="前日" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            </button>
+            <span id="current-date-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface px-gutter-sm tabular-nums">2026年12月16日 (水)</span>
+            <button type="button" id="next-date-btn" aria-label="翌日" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- View Switcher (Care Staff View / Kitchen View) -->
+        <nav aria-label="ビュー切り替え" class="inline-flex p-gutter-xs rounded-full bg-surface-container border border-outline-variant gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_1</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">介護スタッフビュー</span>
+          </span>
+          <a href="../kitchen-board/KitchenBoard.html?role=care" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">soup_kitchen</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">厨房ビュー</span>
+          </a>
+        </nav>
+
+        <!-- Meal Time Tabs (Component Kit: tabs-with-icon) -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="食事区分" class="inline-flex p-gutter-xs rounded-full bg-surface-container border border-outline-variant gap-gutter-xs">
+            <button role="tab" id="tab-breakfast" data-meal="朝食" aria-selected="false" tabindex="-1" class="meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wb_twilight</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">朝食</span>
+            </button>
+            <button role="tab" id="tab-lunch" data-meal="昼食" aria-selected="true" tabindex="0" class="meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary shadow-sm transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">昼食</span>
+            </button>
+            <button role="tab" id="tab-snack" data-meal="おやつ" aria-selected="false" tabindex="-1" class="meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cookie</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">おやつ</span>
+            </button>
+            <button role="tab" id="tab-dinner" data-meal="夕食" aria-selected="false" tabindex="-1" class="meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bedtime</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">夕食</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Summary Strip + Search -->
+      <section aria-label="食数サマリーと検索" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+        <div class="lg:col-span-8 flex flex-wrap items-center gap-gutter-sm">
+          <!-- Total Card -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="inline-flex items-center gap-gutter-sm rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm shadow-sm">
+            <span id="summary-total-icon" class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">restaurant</span>
+            <span id="summary-serving-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">提供予定（昼食）</span>
+            <span id="summary-serving" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">8名</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container/60 text-on-primary-container px-gutter-md py-gutter-sm">
+            <span id="summary-cat1-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">rice_bowl</span>
+            <span id="summary-cat1-label" data-design-text-token="label-md" class="font-label text-label-md">常食</span>
+            <span id="summary-regular" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">4</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container/70 text-on-secondary-container px-gutter-md py-gutter-sm">
+            <span id="summary-cat2-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">content_cut</span>
+            <span id="summary-cat2-label" data-design-text-token="label-md" class="font-label text-label-md">刻み食</span>
+            <span id="summary-minced" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">2</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-tertiary-container/70 text-on-tertiary-container px-gutter-md py-gutter-sm">
+            <span id="summary-cat3-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">blender</span>
+            <span id="summary-cat3-label" data-design-text-token="label-md" class="font-label text-label-md">ミキサー食</span>
+            <span id="summary-pureed" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">2</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-gutter-md py-gutter-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">休止</span>
+            <span id="summary-paused" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">1</span>
+          </div>
+        </div>
+
+        <!-- Search Input + Voice Input -->
+        <div class="lg:col-span-4 flex items-center gap-gutter-sm">
+          <div class="relative flex items-center flex-1">
+            <label for="resident-search" class="sr-only">入居者名や居室番号で検索</label>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="resident-search" type="search" placeholder="お名前・居室で検索..." class="w-full min-h-11 pl-10 pr-4 py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-body-md font-body text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+          <button type="button" id="voice-cmd-btn" aria-expanded="false" aria-controls="voice-panel" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary shadow-sm hover:opacity-90 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">音声入力</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Voice Recognition Panel (toggled by 音声入力) -->
+      <section id="voice-panel" aria-label="音声認識コマンド" hidden class="rounded-xl bg-surface-container-low border border-secondary/40 p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div id="voice-mic-indicator" class="w-11 h-11 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">graphic_eq</span>
+            </div>
+            <div>
+              <p id="voice-status-text" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">話しかけてください（例：「佐藤さんを今日の夕食から明後日昼まで休止」）</p>
+              <p id="voice-transcript" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">認識後、候補者の一覧画面が表示されます。選択して内容を確認すると厨房へ送信できます。</p>
+            </div>
+          </div>
+          <button type="button" id="voice-close-btn" aria-label="音声入力を閉じる" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">音声コマンド例:</span>
+          <button type="button" data-voice-sample="佐藤さんを今日の夕食から明後日の昼まで休止" class="voice-sample-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-secondary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">「佐藤さんを今日の夕食から明後日の昼まで休止」</span>
+          </button>
+          <button type="button" data-voice-sample="鈴木太郎さんを刻み食に変更" class="voice-sample-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-secondary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">「鈴木太郎さんを刻み食に変更」</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Chips Bar -->
+      <section aria-label="ユニット・食種フィルター" class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-sm" id="unit-filters">
+          <button type="button" data-unit="all" aria-pressed="true" class="unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">全フロア</span>
+          </button>
+          <button type="button" data-unit="2階 ひまわり" aria-pressed="false" class="unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">2階 ひまわり</span>
+          </button>
+          <button type="button" data-unit="2階 たんぽぽ" aria-pressed="false" class="unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">2階 たんぽぽ</span>
+          </button>
+          <button type="button" data-unit="3階 さくら" aria-pressed="false" class="unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">3階 さくら</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" id="type-filters">
+          <button type="button" data-type="all" aria-pressed="true" class="type-chip inline-flex items-center min-h-10 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">すべて</span>
+          </button>
+          <button type="button" data-type="常食" aria-pressed="false" class="type-chip inline-flex items-center min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span id="filter-cat1-label" data-design-text-token="label-md" class="font-label text-label-md">常食</span>
+          </button>
+          <button type="button" data-type="刻み食" aria-pressed="false" class="type-chip inline-flex items-center min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span id="filter-cat2-label" data-design-text-token="label-md" class="font-label text-label-md">刻み食</span>
+          </button>
+          <button type="button" data-type="ミキサー食" aria-pressed="false" class="type-chip inline-flex items-center min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span id="filter-cat3-label" data-design-text-token="label-md" class="font-label text-label-md">ミキサー食</span>
+          </button>
+          <button type="button" data-type="allergy" aria-pressed="false" class="type-chip inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-error-container border border-outline-variant hover:bg-error-container/40 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">アレルギー有</span>
+          </button>
+          <button type="button" data-type="pending" aria-pressed="false" class="type-chip inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-pending-container text-on-pending-container border border-pending/40 hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hourglass_top</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">厨房確認待ち</span>
+            <span id="filter-pending-count" data-design-text-token="label-md" class="font-label text-label-md px-gutter-xs rounded-full bg-pending text-on-pending tabular-nums">2</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Resident Meal Cards Grid -->
+      <section aria-label="入居者ごとの食事箋カード一覧">
+        <div id="resident-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Cards rendered by JS & pre-hydrated below -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Candidate Selection Screen Modal (Step 1: Select Resident from Voice / Manual Input) -->
+  <dialog id="candidate-select-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="candidate-modal-title" aria-describedby="candidate-modal-desc" class="rounded-xl bg-surface-container-lowest text-on-surface border border-outline-variant p-gutter-xl shadow-lg max-w-2xl w-[92%] backdrop:bg-on-surface/40 m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container mb-gutter-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_search</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">STEP 1 / 候補者の選択</span>
+        </div>
+        <h2 id="candidate-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">該当する入居者を選択してください</h2>
+        <p id="candidate-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">入力内容: <span id="candidate-query-text" class="font-title text-title-md text-on-surface">「佐藤さん」</span></p>
+      </div>
+      <button type="button" id="candidate-close-btn" aria-label="閉じる" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+
+    <div id="candidate-list" class="flex flex-col gap-gutter-md mb-gutter-xl">
+      <!-- Populated dynamically -->
+    </div>
+
+    <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">選択すると内容確認・厨房送信画面へ進みます</span>
+      <button type="button" id="candidate-cancel-btn" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">キャンセル</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Quick Edit / Confirm & Send to Kitchen Modal (Step 2) -->
+  <dialog id="meal-edit-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-resident-title" aria-describedby="modal-resident-desc" class="rounded-xl bg-surface-container-lowest text-on-surface border border-outline-variant p-gutter-xl shadow-lg max-w-xl w-[92%] backdrop:bg-on-surface/40 m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div>
+        <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+          <span id="modal-resident-room" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant tabular-nums">201号室</span>
+          <span id="modal-resident-unit" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">2階 ひまわり</span>
+        </div>
+        <h2 id="modal-resident-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">佐藤 花子 様</h2>
+        <p id="modal-resident-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">その場での食事形態変更・一時休止を設定します。</p>
+      </div>
+      <button type="button" id="modal-close-btn" aria-label="閉じる" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+
+    <!-- Allergy Reminder -->
+    <div id="modal-allergy-banner" class="hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-error-container text-on-error-container mb-gutter-lg">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+      <span id="modal-allergy-text" data-design-text-token="label-md" class="font-label text-label-md">アレルギー: 卵・乳</span>
+    </div>
+
+    <!-- Mode Switch Tabs (Component Kit: tabs-horizontal) -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="mb-gutter-lg">
+      <div role="tablist" aria-label="設定モード" class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-container border border-outline-variant gap-gutter-xs">
+        <button role="tab" id="mode-tab-form" aria-selected="true" aria-controls="mode-panel-form" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary shadow-sm transition-colors duration-state-change">
+          <span id="mode-tab-form-label" data-design-text-token="label-lg" class="font-label text-label-lg">食事形態を変更</span>
+        </button>
+        <button role="tab" id="mode-tab-pause" aria-selected="false" aria-controls="mode-panel-pause" type="button" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">食事を休止</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel 1: Change Meal Form -->
+    <div id="mode-panel-form" role="tabpanel" aria-labelledby="mode-tab-form" class="flex flex-col gap-gutter-lg mb-gutter-xl">
+      <div id="meal-form-fields" class="flex flex-col gap-gutter-lg">
+        <div>
+          <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">主食の形態</span>
+          <div class="flex flex-wrap gap-gutter-sm" id="staple-options">
+            <button type="button" data-val="常食（白飯）" class="staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">常食（白飯）</span>
+            </button>
+            <button type="button" data-val="軟飯" class="staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">軟飯</span>
+            </button>
+            <button type="button" data-val="全粥" class="staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">全粥</span>
+            </button>
+            <button type="button" data-val="ミキサー粥" class="staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ミキサー粥</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">副食の形態</span>
+          <div class="flex flex-wrap gap-gutter-sm" id="side-options">
+            <button type="button" data-val="常食" class="side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">常食</span>
+            </button>
+            <button type="button" data-val="一口大" class="side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">一口大</span>
+            </button>
+            <button type="button" data-val="刻み食" class="side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">刻み食</span>
+            </button>
+            <button type="button" data-val="ミキサー食" class="side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ミキサー食</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="snack-form-fields" hidden class="flex flex-col gap-gutter-lg">
+        <div>
+          <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">おやつの内容（仮）</span>
+          <div class="flex flex-wrap gap-gutter-sm" id="snack-item-options">
+            <button type="button" data-val="カステラ・焼き菓子" class="snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">カステラ・焼き菓子</span>
+            </button>
+            <button type="button" data-val="プリン・ババロア" class="snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">プリン・ババロア</span>
+            </button>
+            <button type="button" data-val="ゼリー・ムース" class="snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ゼリー・ムース</span>
+            </button>
+            <button type="button" data-val="提供なし（お茶のみ）" class="snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">提供なし（お茶のみ）</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">おやつの形態（仮）</span>
+          <div class="flex flex-wrap gap-gutter-sm" id="snack-texture-options">
+            <button type="button" data-val="常食おやつ" class="snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">常食おやつ</span>
+            </button>
+            <button type="button" data-val="ソフトおやつ" class="snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ソフトおやつ</span>
+            </button>
+            <button type="button" data-val="ゼリー・ムース" class="snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ゼリー・ムース</span>
+            </button>
+            <button type="button" data-val="ミキサー・とろみ" class="snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ミキサー・とろみ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">変更を適用する期間</span>
+        <div class="flex flex-wrap gap-gutter-sm" id="change-duration-options">
+          <button type="button" data-range="本日 昼食のみ" class="range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-container text-on-primary-container">
+            <span id="range-first-label" data-design-text-token="label-md" class="font-label text-label-md">この食事のみ</span>
+          </button>
+          <button type="button" data-range="本日中（1日）" class="range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md">本日中（1日）</span>
+          </button>
+          <button type="button" data-range="12/16 夕食〜12/18 昼食" class="range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md">12/16 夕食〜明後日昼</span>
+          </button>
+          <button type="button" data-range class="range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md">基本食箋を更新</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Pause Meal -->
+    <div id="mode-panel-pause" role="tabpanel" aria-labelledby="mode-tab-pause" hidden class="flex flex-col gap-gutter-lg mb-gutter-xl">
+      <div>
+        <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-sm">よく使う休止パターン</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" data-start-date="2026-12-16" data-start-meal="昼食" data-end-date="2026-12-16" data-end-meal="昼食" class="pause-preset min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:bg-warning-container/60">
+            <span data-design-text-token="label-md" class="font-label text-label-md">この食事のみ休止</span>
+          </button>
+          <button type="button" data-start-date="2026-12-16" data-start-meal="朝食" data-end-date="2026-12-16" data-end-meal="夕食" class="pause-preset min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:bg-warning-container/60">
+            <span data-design-text-token="label-md" class="font-label text-label-md">本日1日休止</span>
+          </button>
+          <button type="button" data-start-date="2026-12-16" data-start-meal="夕食" data-end-date="2026-12-18" data-end-meal="昼食" class="pause-preset min-h-10 px-gutter-md py-gutter-xs rounded-full border border-warning bg-warning-container text-on-warning-container">
+            <span data-design-text-token="label-md" class="font-label text-label-md">今日の夕食〜明後日の昼食</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md rounded-md bg-surface-container-low p-gutter-md">
+        <div>
+          <label for="pause-start-date" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">休止開始</label>
+          <div class="flex gap-gutter-xs">
+            <input id="pause-start-date" type="date" value="2026-12-16" class="flex-1 rounded-md border border-outline-variant bg-surface-container-lowest text-body-md px-gutter-sm py-gutter-xs">
+            <select id="pause-start-meal" aria-label="開始食事区分" class="rounded-md border border-outline-variant bg-surface-container-lowest text-body-md px-gutter-sm py-gutter-xs">
+              <option value="朝食">朝食</option>
+              <option value="昼食">昼食</option>
+              <option value="おやつ">おやつ</option>
+              <option value="夕食" selected>夕食</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="pause-end-date" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">休止終了（再開前まで）</label>
+          <div class="flex gap-gutter-xs">
+            <input id="pause-end-date" type="date" value="2026-12-18" class="flex-1 rounded-md border border-outline-variant bg-surface-container-lowest text-body-md px-gutter-sm py-gutter-xs">
+            <select id="pause-end-meal" aria-label="終了食事区分" class="rounded-md border border-outline-variant bg-surface-container-lowest text-body-md px-gutter-sm py-gutter-xs">
+              <option value="朝食">朝食</option>
+              <option value="昼食" selected>昼食</option>
+              <option value="おやつ">おやつ</option>
+              <option value="夕食">夕食</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">現在休止中の場合は「休止を解除」もできます</span>
+        <button type="button" id="resume-meal-btn" class="hidden min-h-10 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">休止を解除して提供再開</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+      <button type="button" id="modal-back-candidates-btn" class="hidden inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">候補選択へ戻る</span>
+      </button>
+      <div class="flex items-center gap-gutter-md ml-auto">
+        <button type="button" id="modal-cancel-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">キャンセル</span>
+        </button>
+        <button type="button" id="modal-save-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary-soft transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">内容を確認して厨房へ送信</span>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-30 flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary shadow-lg">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg">食事箋を更新しました</span>
+  </div>
+
+  <script>
+    const residents = [
+      {
+        id: 1,
+        room: '201号室',
+        unit: '2階 ひまわり',
+        name: '佐藤 花子 様',
+        allergy: '卵・乳',
+        meals: {
+          '朝食': { staple: '全粥', side: '刻み食', category: '刻み食', note: 'とろみ中・スプーン使用', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '軟飯', side: '刻み食', category: '刻み食', note: 'とろみ中・スプーン使用', status: '厨房確認待ち', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'ゼリー・ムース', snackTexture: 'ゼリー・ムース', category: 'ミキサー食', note: '卵・乳不使用の豆乳プリン代替（仮）', status: '厨房確認待ち', paused: null, tempChange: null },
+          '夕食': { staple: '軟飯', side: '刻み食', category: '刻み食', note: 'とろみ中・スプーン使用', status: '変更なし', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 2,
+        room: '202号室',
+        unit: '2階 ひまわり',
+        name: '鈴木 太郎 様',
+        allergy: '',
+        meals: {
+          '朝食': { staple: '常食（白飯）', side: '常食', category: '常食', note: 'パン食希望日あり', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '常食（白飯）', side: '常食', category: '常食', note: 'お箸で自立摂取', status: '変更なし', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'カステラ・焼き菓子', snackTexture: '常食おやつ', category: '常食', note: '緑茶と一緒に自立摂取（仮）', status: '変更なし', paused: null, tempChange: null },
+          '夕食': { staple: '常食（白飯）', side: '常食', category: '常食', note: 'お箸で自立摂取', status: '変更なし', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 3,
+        room: '203号室',
+        unit: '2階 ひまわり',
+        name: '高橋 梅子 様',
+        allergy: 'えび・かに',
+        meals: {
+          '朝食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '誤嚥注意・ゆっくり介助', status: '厨房確認済み', paused: null, tempChange: null },
+          '昼食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '誤嚥注意・ゆっくり介助', status: '厨房確認済み', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'ゼリー・ムース', snackTexture: 'ミキサー・とろみ', category: 'ミキサー食', note: 'とろみ付き麦茶・ムース少量（仮）', status: '厨房確認済み', paused: null, tempChange: null },
+          '夕食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '誤嚥注意・ゆっくり介助', status: '変更なし', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 4,
+        room: '205号室',
+        unit: '2階 たんぽぽ',
+        name: '田中 健一 様',
+        allergy: '青魚',
+        meals: {
+          '朝食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '本日のみお粥へ一時変更', status: '一時変更中', paused: null, tempChange: '本日中（1日）' },
+          '昼食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '本日のみお粥へ一時変更', status: '一時変更中', paused: null, tempChange: '本日中（1日）' },
+          'おやつ': { snackItem: 'プリン・ババロア', snackTexture: 'ソフトおやつ', category: '刻み食', note: '食べやすいソフト系へ一時変更（仮）', status: '一時変更中', paused: null, tempChange: '本日中（1日）' },
+          '夕食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '本日のみお粥へ一時変更', status: '一時変更中', paused: null, tempChange: '本日中（1日）' }
+        }
+      },
+      {
+        id: 5,
+        room: '206号室',
+        unit: '2階 たんぽぽ',
+        name: '伊藤 節子 様',
+        allergy: '',
+        meals: {
+          '朝食': { staple: '軟飯', side: '一口大', category: '常食', note: '見守り摂取', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '常食（白飯）', side: '一口大', category: '常食', note: '骨なし魚対応', status: '厨房確認待ち', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'カステラ・焼き菓子', snackTexture: 'ソフトおやつ', category: '刻み食', note: '一口大にカットして提供（仮）', status: '変更なし', paused: null, tempChange: null },
+          '夕食': { staple: '常食（白飯）', side: '一口大', category: '常食', note: '骨なし魚対応', status: '変更なし', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 6,
+        room: '208号室',
+        unit: '2階 たんぽぽ',
+        name: '渡辺 正男 様',
+        allergy: 'そば',
+        meals: {
+          '朝食': { staple: '常食（白飯）', side: '常食', category: '常食', note: '朝食まで提供後、外泊', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '常食（白飯）', side: '常食', category: '常食', note: '外泊のため食事休止中', status: '休止中', paused: '12/16 昼食〜12/18 昼食', tempChange: null },
+          'おやつ': { snackItem: '提供なし（お茶のみ）', snackTexture: '常食おやつ', category: '常食', note: '外泊のためおやつ休止中（仮）', status: '休止中', paused: '12/16 昼食〜12/18 昼食', tempChange: null },
+          '夕食': { staple: '常食（白飯）', side: '常食', category: '常食', note: '外泊のため食事休止中', status: '休止中', paused: '12/16 昼食〜12/18 昼食', tempChange: null }
+        }
+      },
+      {
+        id: 7,
+        room: '301号室',
+        unit: '3階 さくら',
+        name: '山本 幸子 様',
+        allergy: 'キウイ',
+        meals: {
+          '朝食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '水分とろみ強・ゼリー添え', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '水分とろみ強・ゼリー添え', status: '変更なし', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'ゼリー・ムース', snackTexture: 'ゼリー・ムース', category: 'ミキサー食', note: 'キウイ以外の果汁ゼリー（仮）', status: '変更なし', paused: null, tempChange: null },
+          '夕食': { staple: 'ミキサー粥', side: 'ミキサー食', category: 'ミキサー食', note: '水分とろみ強・ゼリー添え', status: '変更なし', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 8,
+        room: '302号室',
+        unit: '3階 さくら',
+        name: '中村 勝 様',
+        allergy: '',
+        meals: {
+          '朝食': { staple: '軟飯', side: '常食', category: '常食', note: '減塩食（塩分6g未満）', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '軟飯', side: '常食', category: '常食', note: '減塩食（塩分6g未満）', status: '厨房確認済み', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'カステラ・焼き菓子', snackTexture: '常食おやつ', category: '常食', note: '甘さ控えめ和菓子可（仮）', status: '厨房確認済み', paused: null, tempChange: null },
+          '夕食': { staple: '軟飯', side: '常食', category: '常食', note: '減塩食（塩分6g未満）', status: '厨房確認待ち', paused: null, tempChange: null }
+        }
+      },
+      {
+        id: 9,
+        room: '304号室',
+        unit: '3階 さくら',
+        name: '小林 トミ 様',
+        allergy: '大豆・落花生',
+        meals: {
+          '朝食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '汁物とろみ小', status: '変更なし', paused: null, tempChange: null },
+          '昼食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '汁物とろみ小', status: '変更なし', paused: null, tempChange: null },
+          'おやつ': { snackItem: 'プリン・ババロア', snackTexture: 'ソフトおやつ', category: '刻み食', note: 'きな粉・豆乳系は禁忌（仮）', status: '変更なし', paused: null, tempChange: null },
+          '夕食': { staple: '全粥', side: '刻み食', category: '刻み食', note: '入浴後のためゆっくり提供', status: '変更なし', paused: null, tempChange: null }
+        }
+      }
+    ];
+
+    let activeUnit = 'all';
+    let activeType = 'all';
+    let searchQuery = '';
+    let activeMeal = '昼食';
+    let editingResidentId = null;
+    let modalMode = 'form';
+    let selectedStaple = '';
+    let selectedSide = '';
+    let selectedSnackItem = '';
+    let selectedSnackTexture = '';
+    let selectedRange = '本日 昼食のみ';
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case '厨房確認待ち':
+          return {
+            cls: 'bg-pending-container text-on-pending-container border border-pending/50 shadow-sm',
+            icon: 'hourglass_top',
+            cardBorder: 'border-pending/70 bg-surface-container-lowest shadow-md'
+          };
+        case '厨房確認済み':
+          return {
+            cls: 'bg-primary-container text-on-primary-container border border-primary/30',
+            icon: 'check_circle',
+            cardBorder: 'border-outline-variant bg-surface-container-lowest hover:border-primary/60'
+          };
+        case '休止中':
+          return {
+            cls: 'bg-warning-container text-on-warning-container border border-warning/50',
+            icon: 'pause_circle',
+            cardBorder: 'border-warning/60 bg-surface-container-low'
+          };
+        case '一時変更中':
+          return {
+            cls: 'bg-info-container text-on-info-container border border-info/40',
+            icon: 'published_with_changes',
+            cardBorder: 'border-info/40 bg-surface-container-lowest hover:border-info'
+          };
+        default:
+          return {
+            cls: 'bg-surface-container text-on-surface-variant border border-outline-variant',
+            icon: 'remove',
+            cardBorder: 'border-outline-variant bg-surface-container-lowest hover:border-primary/60'
+          };
+      }
+    }
+
+    function getTextureStyle(text) {
+      if (text.includes('ミキサー')) {
+        return {
+          bg: 'bg-tertiary-container/70',
+          text: 'text-on-tertiary-container',
+          icon: 'blender'
+        };
+      }
+      if (text.includes('刻み')) {
+        return {
+          bg: 'bg-secondary-container/60',
+          text: 'text-on-secondary-container',
+          icon: 'content_cut'
+        };
+      }
+      return {
+        bg: 'bg-primary-container/50',
+        text: 'text-on-primary-container',
+        icon: 'rice_bowl'
+      };
+    }
+
+    function getMealPlan(r) {
+      return r.meals[activeMeal] || r.meals['昼食'];
+    }
+
+    function getSnackStyle(text) {
+      if (text.includes('ゼリー') || text.includes('ムース') || text.includes('ミキサー')) {
+        return {
+          bg: 'bg-tertiary-container/70',
+          text: 'text-on-tertiary-container',
+          icon: 'blender'
+        };
+      }
+      if (text.includes('ソフト') || text.includes('プリン') || text.includes('ババロア')) {
+        return {
+          bg: 'bg-secondary-container/60',
+          text: 'text-on-secondary-container',
+          icon: 'icecream'
+        };
+      }
+      return {
+        bg: 'bg-primary-container/50',
+        text: 'text-on-primary-container',
+        icon: 'cookie'
+      };
+    }
+
+    function updateSummaries() {
+      const isSnack = activeMeal === 'おやつ';
+      const plans = residents.map(r => getMealPlan(r));
+      const serving = plans.filter(p => !p.paused && (!isSnack || p.snackItem !== '提供なし（お茶のみ）'));
+
+      document.getElementById('summary-total-icon').textContent = isSnack ? 'cookie' : 'restaurant';
+      document.getElementById('summary-serving-label').textContent = isSnack ? '提供予定（おやつ・仮）' : `提供予定（${activeMeal}）`;
+      document.getElementById('summary-serving').textContent = `${serving.length}名`;
+
+      document.getElementById('summary-cat1-icon').textContent = isSnack ? 'cookie' : 'rice_bowl';
+      document.getElementById('summary-cat1-label').textContent = isSnack ? '常食おやつ' : '常食';
+      document.getElementById('summary-cat2-icon').textContent = isSnack ? 'icecream' : 'content_cut';
+      document.getElementById('summary-cat2-label').textContent = isSnack ? 'ソフトおやつ' : '刻み食';
+      document.getElementById('summary-cat3-icon').textContent = isSnack ? 'blender' : 'blender';
+      document.getElementById('summary-cat3-label').textContent = isSnack ? 'ゼリー・ムース' : 'ミキサー食';
+
+      document.getElementById('filter-cat1-label').textContent = isSnack ? '常食おやつ' : '常食';
+      document.getElementById('filter-cat2-label').textContent = isSnack ? 'ソフトおやつ' : '刻み食';
+      document.getElementById('filter-cat3-label').textContent = isSnack ? 'ゼリー・ムース' : 'ミキサー食';
+
+      document.getElementById('summary-regular').textContent = serving.filter(p => p.category === '常食').length;
+      document.getElementById('summary-minced').textContent = serving.filter(p => p.category === '刻み食').length;
+      document.getElementById('summary-pureed').textContent = serving.filter(p => p.category === 'ミキサー食').length;
+      document.getElementById('summary-paused').textContent = plans.filter(p => p.paused).length;
+      document.getElementById('filter-pending-count').textContent = plans.filter(p => p.status === '厨房確認待ち').length;
+    }
+
+    function renderGrid() {
+      const isSnack = activeMeal === 'おやつ';
+      const grid = document.getElementById('resident-grid');
+      const filtered = residents.filter(r => {
+        const plan = getMealPlan(r);
+        if (activeUnit !== 'all' && r.unit !== activeUnit) return false;
+        if (activeType === 'allergy' && !r.allergy) return false;
+        if (activeType === 'pending' && plan.status !== '厨房確認待ち') return false;
+        if (activeType !== 'all' && activeType !== 'allergy' && activeType !== 'pending' && plan.category !== activeType) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          if (!r.name.toLowerCase().includes(q) && !r.room.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(r => {
+        const plan = getMealPlan(r);
+        const firstLabel = isSnack ? 'おやつ内容（仮）' : '主食';
+        const secondLabel = isSnack ? 'おやつ形態（仮）' : '副食';
+        const firstValue = isSnack ? plan.snackItem : plan.staple;
+        const secondValue = isSnack ? plan.snackTexture : plan.side;
+        const firstStyle = isSnack ? getSnackStyle(firstValue) : getTextureStyle(firstValue);
+        const secondStyle = isSnack ? getSnackStyle(secondValue) : getTextureStyle(secondValue);
+        const statusInfo = getStatusBadge(plan.status);
+
+        const allergyBadge = r.allergy
+          ? `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-error-container/80 text-on-error-container">
+               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+               <span data-design-text-token="label-md" class="font-label text-label-md">${r.allergy}</span>
+             </span>`
+          : `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant">
+               <span data-design-text-token="label-md" class="font-label text-label-md">禁忌なし</span>
+             </span>`;
+
+        const statusBanner = plan.paused
+          ? `<div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-warning-container text-on-warning-container mb-gutter-sm">
+               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause_circle</span>
+               <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">休止期間: ${plan.paused}</span>
+             </div>`
+          : (plan.tempChange
+            ? `<div class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-info-container text-on-info-container mb-gutter-sm">
+                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                 <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">一時変更: ${plan.tempChange}</span>
+               </div>`
+            : '');
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full flex flex-col justify-between rounded-xl border ${statusInfo.cardBorder} p-gutter-lg shadow-sm transition-colors duration-state-change"
+          >
+            <div>
+              <header class="flex flex-col gap-gutter-sm mb-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">${r.name}</h2>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full ${statusInfo.cls} shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${statusInfo.icon}</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">${plan.status}</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant tabular-nums">${r.room}</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">${r.unit}</span>
+                  ${allergyBadge}
+                </div>
+              </header>
+
+              ${statusBanner}
+
+              <div class="grid grid-cols-2 gap-gutter-sm mb-gutter-md">
+                <div class="rounded-md ${firstStyle.bg} p-gutter-md">
+                  <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">${firstLabel}</span>
+                  <span data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs font-title text-title-md ${firstStyle.text}">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${firstStyle.icon}</span>
+                    ${firstValue}
+                  </span>
+                </div>
+                <div class="rounded-md ${secondStyle.bg} p-gutter-md">
+                  <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface-variant mb-gutter-xs">${secondLabel}</span>
+                  <span data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs font-title text-title-md ${secondStyle.text}">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${secondStyle.icon}</span>
+                    ${secondValue}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${plan.note}</span>
+              <button
+                type="button"
+                onclick="openEditModal(${r.id})"
+                class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0"
+              >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_calendar</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">変更・休止</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      updateSummaries();
+    }
+
+    function openEditModal(id) {
+      const r = residents.find(x => x.id === id);
+      if (!r) return;
+      const plan = getMealPlan(r);
+      const isSnack = activeMeal === 'おやつ';
+      editingResidentId = id;
+      selectedStaple = plan.staple || '';
+      selectedSide = plan.side || '';
+      selectedSnackItem = plan.snackItem || 'カステラ・焼き菓子';
+      selectedSnackTexture = plan.snackTexture || '常食おやつ';
+      selectedRange = plan.tempChange || `本日 ${activeMeal}のみ`;
+
+      document.getElementById('modal-resident-room').textContent = r.room;
+      document.getElementById('modal-resident-unit').textContent = r.unit;
+      document.getElementById('modal-resident-title').textContent = r.name;
+      document.getElementById('modal-resident-desc').textContent = isSnack
+        ? 'おやつ（仮区分）の内容・形態変更や一時休止を設定します。'
+        : 'その場での食事形態変更・一時休止を設定します。';
+      document.getElementById('mode-tab-form-label').textContent = isSnack ? 'おやつ内容・形態を変更' : '食事形態を変更';
+      document.getElementById('meal-form-fields').hidden = isSnack;
+      document.getElementById('snack-form-fields').hidden = !isSnack;
+
+      const firstRangeBtn = document.querySelector('.range-opt');
+      if (firstRangeBtn) {
+        firstRangeBtn.dataset.range = `本日 ${activeMeal}のみ`;
+        document.getElementById('range-first-label').textContent = isSnack ? '本日のおやつのみ' : 'この食事のみ';
+      }
+
+      const banner = document.getElementById('modal-allergy-banner');
+      if (r.allergy) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        document.getElementById('modal-allergy-text').textContent = `アレルギー禁忌: ${r.allergy}`;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+
+      const resumeBtn = document.getElementById('resume-meal-btn');
+      if (plan.paused) {
+        resumeBtn.classList.remove('hidden');
+        switchModalMode('pause');
+      } else {
+        resumeBtn.classList.add('hidden');
+        switchModalMode('form');
+      }
+
+      syncOptionButtons();
+      document.getElementById('meal-edit-modal').showModal();
+    }
+
+    function syncOptionButtons() {
+      document.querySelectorAll('.staple-opt').forEach(btn => {
+        const active = btn.dataset.val === selectedStaple;
+        btn.className = active
+          ? 'staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary text-on-primary'
+          : 'staple-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface';
+      });
+      document.querySelectorAll('.side-opt').forEach(btn => {
+        const active = btn.dataset.val === selectedSide;
+        btn.className = active
+          ? 'side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-secondary bg-secondary text-on-secondary'
+          : 'side-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface';
+      });
+      document.querySelectorAll('.snack-item-opt').forEach(btn => {
+        const active = btn.dataset.val === selectedSnackItem;
+        btn.className = active
+          ? 'snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary text-on-primary'
+          : 'snack-item-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface';
+      });
+      document.querySelectorAll('.snack-texture-opt').forEach(btn => {
+        const active = btn.dataset.val === selectedSnackTexture;
+        btn.className = active
+          ? 'snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-secondary bg-secondary text-on-secondary'
+          : 'snack-texture-opt min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface';
+      });
+      document.querySelectorAll('.range-opt').forEach(btn => {
+        const active = btn.dataset.range === selectedRange;
+        btn.className = active
+          ? 'range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-container text-on-primary-container'
+          : 'range-opt min-h-10 px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface';
+      });
+    }
+
+    function switchModalMode(mode) {
+      modalMode = mode;
+      const formTab = document.getElementById('mode-tab-form');
+      const pauseTab = document.getElementById('mode-tab-pause');
+      const formPanel = document.getElementById('mode-panel-form');
+      const pausePanel = document.getElementById('mode-panel-pause');
+
+      if (mode === 'form') {
+        formTab.setAttribute('aria-selected', 'true');
+        pauseTab.setAttribute('aria-selected', 'false');
+        formTab.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary shadow-sm transition-colors duration-state-change';
+        pauseTab.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        formPanel.hidden = false;
+        pausePanel.hidden = true;
+      } else {
+        formTab.setAttribute('aria-selected', 'false');
+        pauseTab.setAttribute('aria-selected', 'true');
+        pauseTab.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning shadow-sm transition-colors duration-state-change';
+        formTab.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        formPanel.hidden = true;
+        pausePanel.hidden = false;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    // Event bindings
+    document.querySelectorAll('.meal-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeMeal = tab.dataset.meal;
+        document.querySelectorAll('.meal-tab').forEach(t => {
+          const isSel = t === tab;
+          t.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          t.className = isSel
+            ? 'meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary shadow-sm transition-colors duration-state-change'
+            : 'meal-tab inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        });
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll('.unit-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeUnit = btn.dataset.unit;
+        document.querySelectorAll('.unit-chip').forEach(b => {
+          const sel = b === btn;
+          b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+          b.className = sel
+            ? 'unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary shadow-sm transition-colors duration-state-change'
+            : 'unit-chip inline-flex items-center min-h-10 px-gutter-lg py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change';
+        });
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll('.type-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeType = btn.dataset.type;
+        document.querySelectorAll('.type-chip').forEach(b => {
+          const sel = b === btn;
+          b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+          b.className = sel
+            ? 'type-chip inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary shadow-sm transition-colors duration-state-change'
+            : 'type-chip inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change';
+        });
+        renderGrid();
+      });
+    });
+
+    document.getElementById('resident-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderGrid();
+    });
+
+    document.getElementById('mode-tab-form').addEventListener('click', () => switchModalMode('form'));
+    document.getElementById('mode-tab-pause').addEventListener('click', () => switchModalMode('pause'));
+
+    document.querySelectorAll('.staple-opt').forEach(btn => {
+      btn.addEventListener('click', () => { selectedStaple = btn.dataset.val; syncOptionButtons(); });
+    });
+    document.querySelectorAll('.side-opt').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSide = btn.dataset.val; syncOptionButtons(); });
+    });
+    document.querySelectorAll('.snack-item-opt').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSnackItem = btn.dataset.val; syncOptionButtons(); });
+    });
+    document.querySelectorAll('.snack-texture-opt').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSnackTexture = btn.dataset.val; syncOptionButtons(); });
+    });
+    document.querySelectorAll('.range-opt').forEach(btn => {
+      btn.addEventListener('click', () => { selectedRange = btn.dataset.range; syncOptionButtons(); });
+    });
+
+    document.querySelectorAll('.pause-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('pause-start-date').value = btn.dataset.startDate;
+        document.getElementById('pause-start-meal').value = btn.dataset.startMeal;
+        document.getElementById('pause-end-date').value = btn.dataset.endDate;
+        document.getElementById('pause-end-meal').value = btn.dataset.endMeal;
+      });
+    });
+
+    document.getElementById('resume-meal-btn').addEventListener('click', () => {
+      const r = residents.find(x => x.id === editingResidentId);
+      if (r) {
+        const plan = getMealPlan(r);
+        plan.paused = null;
+        plan.status = '厨房確認待ち';
+        renderGrid();
+        document.getElementById('meal-edit-modal').close();
+        showToast(`${r.name} の提供再開（${activeMeal}）を厨房へ送信しました`);
+      }
+    });
+
+    document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('meal-edit-modal').close());
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => document.getElementById('meal-edit-modal').close());
+
+    document.getElementById('modal-save-btn').addEventListener('click', () => {
+      const r = residents.find(x => x.id === editingResidentId);
+      if (!r) return;
+      const plan = getMealPlan(r);
+      const isSnack = activeMeal === 'おやつ';
+
+      let draft;
+      if (modalMode === 'form') {
+        if (isSnack) {
+          const nextCategory = (selectedSnackTexture.includes('ゼリー') || selectedSnackTexture.includes('ミキサー'))
+            ? 'ミキサー食'
+            : (selectedSnackTexture.includes('ソフト') ? '刻み食' : '常食');
+          draft = {
+            residentId: r.id,
+            meal: activeMeal,
+            room: r.room,
+            unit: r.unit,
+            name: r.name,
+            allergy: r.allergy,
+            note: plan.note,
+            quote: `「${r.name.replace(' 様', '')} さんのおやつを ${selectedSnackItem}（${selectedSnackTexture}）に変更」`,
+            isPause: false,
+            isSnack: true,
+            beforeMain: `おやつ内容: ${plan.snackItem}`,
+            beforeSub: `おやつ形態: ${plan.snackTexture}`,
+            beforeStatus: `状態: ${plan.paused ? '休止中' : '通常提供（仮）'}`,
+            afterMain: `おやつ内容: ${selectedSnackItem}`,
+            afterSub: `おやつ形態: ${selectedSnackTexture}`,
+            afterStatus: `適用: ${selectedRange || '基本食箋を更新'}`,
+            summaryAction: `${selectedSnackItem}・${selectedSnackTexture}`,
+            diffLabel: 'おやつ変更',
+            beforeStapleRaw: plan.snackItem,
+            beforeSideRaw: plan.snackTexture,
+            afterStapleRaw: selectedSnackItem,
+            afterSideRaw: selectedSnackTexture,
+            nextValues: { snackItem: selectedSnackItem, snackTexture: selectedSnackTexture, category: nextCategory, tempChange: selectedRange || null, paused: null }
+          };
+        } else {
+          const nextCategory = selectedSide.includes('ミキサー') ? 'ミキサー食' : (selectedSide.includes('刻み') ? '刻み食' : '常食');
+          draft = {
+            residentId: r.id,
+            meal: activeMeal,
+            room: r.room,
+            unit: r.unit,
+            name: r.name,
+            allergy: r.allergy,
+            note: plan.note,
+            quote: `「${r.name.replace(' 様', '')} さんを ${selectedStaple} / ${selectedSide} に変更」`,
+            isPause: false,
+            isSnack: false,
+            beforeMain: `主食: ${plan.staple}`,
+            beforeSub: `副食: ${plan.side}`,
+            beforeStatus: `状態: ${plan.paused ? '休止中' : '通常提供'}`,
+            afterMain: `主食: ${selectedStaple}`,
+            afterSub: `副食: ${selectedSide}`,
+            afterStatus: `適用: ${selectedRange || '基本食箋を更新'}`,
+            summaryAction: `${selectedStaple}・${selectedSide}へ変更`,
+            diffLabel: '形態変更',
+            beforeStapleRaw: plan.staple,
+            beforeSideRaw: plan.side,
+            afterStapleRaw: selectedStaple,
+            afterSideRaw: selectedSide,
+            nextValues: { staple: selectedStaple, side: selectedSide, category: nextCategory, tempChange: selectedRange || null, paused: null }
+          };
+        }
+      } else {
+        const sDate = document.getElementById('pause-start-date').value.slice(5).replace('-', '/');
+        const sMeal = document.getElementById('pause-start-meal').value;
+        const eDate = document.getElementById('pause-end-date').value.slice(5).replace('-', '/');
+        const eMeal = document.getElementById('pause-end-meal').value;
+        const pauseRange = `${sDate} ${sMeal}〜${eDate} ${eMeal}`;
+        draft = {
+          residentId: r.id,
+          meal: activeMeal,
+          room: r.room,
+          unit: r.unit,
+          name: r.name,
+          allergy: r.allergy,
+          note: plan.note,
+          quote: `「${r.name.replace(' 様', '')} さんを ${pauseRange} まで休止」`,
+          isPause: true,
+          isSnack,
+          beforeMain: isSnack ? `おやつ内容: ${plan.snackItem}` : `主食: ${plan.staple}`,
+          beforeSub: isSnack ? `おやつ形態: ${plan.snackTexture}` : `副食: ${plan.side}`,
+          beforeStatus: '状態: 通常提供',
+          afterMain: '食事休止',
+          afterSub: pauseRange,
+          afterStatus: `対象: ${activeMeal}を含む休止指示`,
+          summaryAction: `${pauseRange} 休止`,
+          diffLabel: '休止',
+          beforeStapleRaw: isSnack ? plan.snackItem : plan.staple,
+          beforeSideRaw: isSnack ? plan.snackTexture : plan.side,
+          afterStapleRaw: '食事休止',
+          afterSideRaw: pauseRange,
+          nextValues: { paused: pauseRange }
+        };
+      }
+
+      try {
+        localStorage.setItem('honoka_pending_confirm', JSON.stringify(draft));
+      } catch (e) {}
+      window.location.href = '../kitchen-confirm/KitchenConfirm.html';
+    });
+
+    // Candidate Selection Flow (Voice or Manual Input -> Select Candidate -> Confirm & Send to Kitchen)
+    let pendingIntentText = '';
+
+    function findCandidates(text) {
+      const normalized = text.replace(/\s+/g, '');
+      const matches = residents.filter(r => {
+        const cleanName = r.name.replace(/[\s様]/g, '');
+        const lastName = r.name.split(' ')[0];
+        const roomNum = r.room.replace('号室', '');
+        return normalized.includes(cleanName) || normalized.includes(lastName) || normalized.includes(r.room) || normalized.includes(roomNum);
+      });
+      return matches;
+    }
+
+    function openCandidateModal(queryText) {
+      pendingIntentText = queryText;
+      const candidates = findCandidates(queryText);
+      const isSnack = activeMeal === 'おやつ';
+      document.getElementById('candidate-query-text').textContent = `「${queryText}」`;
+
+      const listEl = document.getElementById('candidate-list');
+      if (candidates.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-md bg-surface-container-low p-gutter-lg text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">一致する入居者が見つかりませんでした。お名前や居室番号を変えてお試しください。</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = candidates.map(r => {
+          const plan = getMealPlan(r);
+          const currentLine = isSnack
+            ? `現在（おやつ）: ${plan.snackItem} / ${plan.snackTexture}`
+            : `現在（${activeMeal}）: 主食 ${plan.staple} / 副食 ${plan.side}`;
+          const allergyChip = r.allergy
+            ? `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container">
+                 <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                 <span data-design-text-token="label-md" class="font-label text-label-md">${r.allergy}</span>
+               </span>`
+            : '';
+          return `
+            <button
+              type="button"
+              onclick="selectCandidate(${r.id})"
+              class="w-full text-left flex flex-wrap items-center justify-between gap-gutter-md rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md hover:border-primary hover:bg-primary-container/20 transition-colors duration-state-change"
+            >
+              <div>
+                <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant tabular-nums">${r.room}</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">${r.unit}</span>
+                  ${allergyChip}
+                </div>
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">${r.name}</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">${currentLine}</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">この方を選択</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('candidate-select-modal').showModal();
+    }
+
+    function selectCandidate(id) {
+      document.getElementById('candidate-select-modal').close();
+      openEditModal(id);
+      document.getElementById('modal-back-candidates-btn').classList.remove('hidden');
+
+      const normalized = pendingIntentText.replace(/\s+/g, '');
+      if (normalized.includes('休止') || normalized.includes('お休み') || normalized.includes('止')) {
+        switchModalMode('pause');
+        if (normalized.includes('明後日')) {
+          document.getElementById('pause-start-date').value = '2026-12-16';
+          document.getElementById('pause-start-meal').value = normalized.includes('夕食') ? '夕食' : '昼食';
+          document.getElementById('pause-end-date').value = '2026-12-18';
+          document.getElementById('pause-end-meal').value = normalized.includes('昼') ? '昼食' : '夕食';
+        }
+      } else if (normalized.includes('ミキサー') || normalized.includes('刻み') || normalized.includes('常食') || normalized.includes('全粥') || normalized.includes('軟飯')) {
+        switchModalMode('form');
+        if (normalized.includes('ミキサー')) {
+          selectedSide = 'ミキサー食';
+          selectedStaple = 'ミキサー粥';
+        } else if (normalized.includes('刻み')) {
+          selectedSide = '刻み食';
+        } else if (normalized.includes('常食')) {
+          selectedSide = '常食';
+          selectedStaple = '常食（白飯）';
+        }
+        if (normalized.includes('全粥') || normalized.includes('おかゆ')) selectedStaple = '全粥';
+        if (normalized.includes('軟飯')) selectedStaple = '軟飯';
+        syncOptionButtons();
+      }
+    }
+
+    document.getElementById('candidate-close-btn').addEventListener('click', () => document.getElementById('candidate-select-modal').close());
+    document.getElementById('candidate-cancel-btn').addEventListener('click', () => document.getElementById('candidate-select-modal').close());
+    document.getElementById('modal-back-candidates-btn').addEventListener('click', () => {
+      document.getElementById('meal-edit-modal').close();
+      document.getElementById('candidate-select-modal').showModal();
+    });
+
+    // Manual input Enter key -> Candidate selection screen
+    document.getElementById('resident-search').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        e.preventDefault();
+        openCandidateModal(e.target.value.trim());
+      }
+    });
+
+    // Voice recognition & natural Japanese command parser
+    function applyVoiceCommand(text) {
+      document.getElementById('voice-transcript').textContent = `認識結果: 「${text}」`;
+      openCandidateModal(text);
+    }
+
+    let recognition = null;
+    const voiceBtn = document.getElementById('voice-cmd-btn');
+    const voicePanel = document.getElementById('voice-panel');
+
+    voiceBtn.addEventListener('click', () => {
+      const isHidden = voicePanel.hidden;
+      voicePanel.hidden = !isHidden;
+      voiceBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+
+      if (isHidden) {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          recognition = new SpeechRec();
+          recognition.lang = 'ja-JP';
+          recognition.interimResults = false;
+          recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            applyVoiceCommand(transcript);
+          };
+          recognition.onerror = () => {
+            document.getElementById('voice-status-text').textContent = 'マイクが利用できないため、下の音声コマンド例をタップして試せます';
+          };
+          try { recognition.start(); } catch (e) {}
+        }
+      } else if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+    });
+
+    document.getElementById('voice-close-btn').addEventListener('click', () => {
+      voicePanel.hidden = true;
+      voiceBtn.setAttribute('aria-expanded', 'false');
+      if (recognition) { try { recognition.stop(); } catch (e) {} }
+    });
+
+    document.querySelectorAll('.voice-sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyVoiceCommand(btn.dataset.voiceSample);
+      });
+    });
+
+    // Hydrate prototype updates sent from KitchenConfirm
+    try {
+      const updates = JSON.parse(localStorage.getItem('honoka_meal_updates') || '[]');
+      updates.forEach(u => {
+        const target = residents.find(r => r.id === u.residentId);
+        if (target && target.meals && target.meals[u.meal]) {
+          Object.assign(target.meals[u.meal], u.nextValues || {});
+          target.meals[u.meal].status = u.status || '厨房確認待ち';
+        }
+      });
+    } catch (e) {}
+
+    // Initial render
+    renderGrid();
+  </script>
+
+
+</body></html>
