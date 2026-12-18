@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入力内容の確認・厨房送信 — ほのか食事箋</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3A5A47',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5FADF',
+        'on-primary-container': '#173625',
+        'primary-soft': '#52735E',
+        'on-primary-soft': '#FFFFFF',
+        'secondary': '#96482E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBD0',
+        'on-secondary-container': '#5A1B06',
+        'tertiary': '#72484A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDADA',
+        'on-tertiary-container': '#4A2628',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3000',
+        'pending': '#B45309',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#FFE6C7',
+        'on-pending-container': '#6B2F00',
+        'info': '#1D5E8C',
+        'on-info': '#FFFFFF',
+        'info-container': '#D8EEFF',
+        'on-info-container': '#0B3A5C',
+        'background': '#FFF8EF',
+        'on-background': '#1E1B14',
+        'surface': '#FFF8EF',
+        'surface-dim': '#E0D9CD',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF3E7',
+        'surface-container': '#F4EDE1',
+        'surface-container-high': '#EEE7DB',
+        'surface-container-highest': '#E9E2D6',
+        'on-surface': '#1E1B14',
+        'on-surface-variant': '#4A463E',
+        'outline': '#727973',
+        'outline-variant': '#D5CEC2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Zen Maru Gothic"', 'sans-serif'],
+        'headline': ['"Zen Maru Gothic"', 'sans-serif'],
+        'title': ['"Noto Sans JP"', 'sans-serif'],
+        'body': ['"Noto Sans JP"', 'sans-serif'],
+        'label': ['"Noto Sans JP"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Source+Code+Pro:wght@600&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../meal-board/MealBoard.html" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">一覧・入力へ戻る</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">入力内容の確認・厨房送信</h1>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ほのか食事箋 — 送信前チェック</p>
+          </div>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">1. 候補選択</span>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">2. 確認・厨房送信</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-xl pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Input Source Banner (Voice / Manual) -->
+      <section aria-label="入力内容の要約" class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          </div>
+          <div>
+            <span data-design-text-token="label-md" class="block font-label text-label-md text-secondary">音声認識からの入力内容</span>
+            <p id="recognized-quote" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">「佐藤 花子 さんを今日の夕食から明後日の昼まで休止」</p>
+          </div>
+        </div>
+
+        <!-- Pattern Switcher for Previewing Both Cases -->
+        <div class="flex items-center gap-gutter-xs bg-surface-container p-gutter-xs rounded-full border border-outline-variant">
+          <button type="button" id="case-pause-btn" class="min-h-10 px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">休止の例</span>
+          </button>
+          <button type="button" id="case-form-btn" class="min-h-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">食種変更の例</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2-Column Confirmation Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Resident & Before/After Comparison -->
+        <section aria-label="対象入居者と変更内容の比較" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <!-- Resident Identity -->
+            <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <div>
+                <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                  <span id="confirm-room" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant tabular-nums">201号室</span>
+                  <span id="confirm-unit" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">2階 ひまわり</span>
+                </div>
+                <h2 id="confirm-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">佐藤 花子 様</h2>
+                <p id="confirm-note" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">基本メモ: とろみ中・スプーン使用</p>
+              </div>
+
+              <div id="confirm-allergy-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-error-container text-on-error-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                <span id="confirm-allergy-text" data-design-text-token="label-lg" class="font-label text-label-lg">アレルギー: 卵・乳</span>
+              </div>
+            </header>
+
+            <!-- Before -> After Comparison -->
+            <div class="flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">変更内容の比較</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-11 gap-gutter-sm items-stretch">
+                <!-- Before -->
+                <div class="sm:col-span-5 rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">変更前（現在）</span>
+                  <div>
+                    <p id="before-main" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">主食: 軟飯</p>
+                    <p id="before-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">副食: 刻み食</p>
+                    <p id="before-status" data-design-text-token="label-md" class="font-label text-label-md text-primary mt-gutter-sm">状態: 通常提供</p>
+                  </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="sm:col-span-1 flex items-center justify-center py-gutter-xs">
+                  <div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                  </div>
+                </div>
+
+                <!-- After -->
+                <div id="after-box" class="sm:col-span-5 rounded-md bg-warning-container border border-warning/40 p-gutter-md flex flex-col gap-gutter-sm">
+                  <span id="after-badge" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">変更後（厨房へ送信）</span>
+                  <div>
+                    <p id="after-main" data-design-text-token="title-md" class="font-title text-title-md text-on-warning-container">食事休止</p>
+                    <p id="after-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-warning-container mt-gutter-xs tabular-nums">12/16 夕食 〜 12/18 昼食</p>
+                    <p id="after-status" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container mt-gutter-sm tabular-nums">対象: 計6食分を休止</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kitchen Note Chips -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+              <label for="kitchen-memo" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">厨房への申し送りメモ（任意）</label>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="button" data-memo="ご家族と外泊のため" class="memo-chip min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">ご家族と外泊のため</span>
+                </button>
+                <button type="button" data-memo="体調確認済み・再開時は連絡します" class="memo-chip min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">体調確認済み</span>
+                </button>
+                <button type="button" data-memo="配膳トレイ不要です" class="memo-chip min-h-10 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">配膳トレイ不要</span>
+                </button>
+              </div>
+              <textarea id="kitchen-memo" rows="2" placeholder="例：12/18の夕食から通常どおり再開予定です" class="w-full rounded-md border border-outline-variant bg-surface-container-low text-body-md font-body text-on-surface p-gutter-md placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column: Send to Kitchen Confirmation -->
+        <aside aria-label="厨房への送信確認" class="lg:col-span-5">
+          <!-- State 1: Pre-send Confirmation Card -->
+          <article id="confirm-send-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">soup_kitchen</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">厨房への送信確認</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">送信先: 1階 厨房スタッフ端末</p>
+              </div>
+            </header>
+
+            <div class="rounded-md bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">対象者</span>
+                <span id="summary-target-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">佐藤 花子 様（201号室）</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">送信内容</span>
+                <span id="summary-action" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">12/16 夕食〜12/18 昼食 休止</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">送信者</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">2階 介護担当（高橋）</span>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-primary-container/30 border border-primary/20 p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">お名前・変更内容・アレルギーに間違いがなければ、下のボタンを押して厨房へ通知を送信してください。</p>
+            </div>
+
+            <footer class="flex flex-col gap-gutter-sm">
+              <button type="button" id="send-kitchen-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary-soft transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">この内容で厨房へ送信する</span>
+              </button>
+
+              <a href="../meal-board/MealBoard.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="w-full inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">戻って修正する</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- State 2: Sent Success Card -->
+          <article id="sent-success-card" hidden class="rounded-xl bg-surface-container-lowest border border-primary p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+            <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+            </div>
+
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">厨房へ送信しました</h2>
+              <p id="sent-detail-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">佐藤 花子 様の食事休止指示を1階厨房端末へ送信しました。</p>
+            </div>
+
+            <div class="w-full rounded-md bg-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">送信時刻</span>
+              <span id="sent-timestamp" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2026/12/16 12:19</span>
+            </div>
+
+            <a href="../meal-board/MealBoard.html" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary-soft transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">介護スタッフビューへ戻る</span>
+            </a>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const cases = {
+      pause: {
+        residentId: 1,
+        meal: '昼食',
+        quote: '「佐藤 花子 さんを今日の夕食から明後日の昼まで休止」',
+        room: '201号室',
+        unit: '2階 ひまわり',
+        name: '佐藤 花子 様',
+        note: '基本メモ: とろみ中・スプーン使用',
+        allergy: 'アレルギー: 卵・乳',
+        rawAllergy: '卵・乳',
+        beforeMain: '主食: 軟飯',
+        beforeSub: '副食: 刻み食',
+        beforeStatus: '状態: 通常提供',
+        afterMain: '食事休止',
+        afterSub: '12/16 夕食 〜 12/18 昼食',
+        afterStatus: '対象: 計6食分を休止',
+        summaryAction: '12/16 夕食〜12/18 昼食 休止',
+        diffLabel: '休止',
+        beforeStapleRaw: '軟飯',
+        beforeSideRaw: '刻み食',
+        afterStapleRaw: '食事休止',
+        afterSideRaw: '12/16 夕食 〜 12/18 昼食',
+        nextValues: { paused: '12/16 夕食〜12/18 昼食' },
+        isPause: true
+      },
+      form: {
+        residentId: 2,
+        meal: '昼食',
+        quote: '「鈴木 太郎 さんを今日から刻み食に変更」',
+        room: '202号室',
+        unit: '2階 ひまわり',
+        name: '鈴木 太郎 様',
+        note: '基本メモ: お箸で自立摂取',
+        allergy: '',
+        rawAllergy: '',
+        beforeMain: '主食: 常食（白飯）',
+        beforeSub: '副食: 常食',
+        beforeStatus: '状態: 通常提供',
+        afterMain: '主食: 軟飯',
+        afterSub: '副食: 刻み食',
+        afterStatus: '適用: 本日 昼食から変更',
+        summaryAction: '軟飯・刻み食へ変更',
+        diffLabel: '形態変更',
+        beforeStapleRaw: '常食（白飯）',
+        beforeSideRaw: '常食',
+        afterStapleRaw: '軟飯',
+        afterSideRaw: '刻み食',
+        nextValues: { staple: '軟飯', side: '刻み食', category: '刻み食', tempChange: '本日 昼食のみ', paused: null },
+        isPause: false
+      }
+    };
+
+    let activeConfirmCase = cases.pause;
+
+    function renderConfirmCase(c) {
+      activeConfirmCase = c;
+      document.getElementById('recognized-quote').textContent = c.quote;
+      document.getElementById('confirm-room').textContent = c.room;
+      document.getElementById('confirm-unit').textContent = c.unit;
+      document.getElementById('confirm-name').textContent = c.name;
+      document.getElementById('confirm-note').textContent = c.note.startsWith('基本メモ:') ? c.note : `基本メモ: ${c.note}`;
+
+      const allergyPill = document.getElementById('confirm-allergy-pill');
+      if (c.allergy) {
+        allergyPill.hidden = false;
+        document.getElementById('confirm-allergy-text').textContent = c.allergy.startsWith('アレルギー:') ? c.allergy : `アレルギー: ${c.allergy}`;
+      } else {
+        allergyPill.hidden = true;
+      }
+
+      document.getElementById('before-main').textContent = c.beforeMain;
+      document.getElementById('before-sub').textContent = c.beforeSub;
+      document.getElementById('before-status').textContent = c.beforeStatus;
+      document.getElementById('after-main').textContent = c.afterMain;
+      document.getElementById('after-sub').textContent = c.afterSub;
+      document.getElementById('after-status').textContent = c.afterStatus;
+      document.getElementById('summary-target-name').textContent = `${c.name}（${c.room}）`;
+      document.getElementById('summary-action').textContent = c.summaryAction;
+
+      const afterBox = document.getElementById('after-box');
+      const afterBadge = document.getElementById('after-badge');
+      const afterMain = document.getElementById('after-main');
+      const afterSub = document.getElementById('after-sub');
+      const afterStatus = document.getElementById('after-status');
+
+      if (c.isPause) {
+        afterBox.className = 'sm:col-span-5 rounded-md bg-warning-container border border-warning/40 p-gutter-md flex flex-col gap-gutter-sm';
+        afterBadge.className = 'font-label text-label-md text-on-warning-container';
+        afterMain.className = 'font-title text-title-md text-on-warning-container';
+        afterSub.className = 'font-body text-body-md text-on-warning-container mt-gutter-xs tabular-nums';
+        afterStatus.className = 'font-label text-label-md text-on-warning-container mt-gutter-sm tabular-nums';
+      } else {
+        afterBox.className = 'sm:col-span-5 rounded-md bg-secondary-container/70 border border-secondary/30 p-gutter-md flex flex-col gap-gutter-sm';
+        afterBadge.className = 'font-label text-label-md text-on-secondary-container';
+        afterMain.className = 'font-title text-title-md text-on-secondary-container';
+        afterSub.className = 'font-body text-body-md text-on-secondary-container mt-gutter-xs tabular-nums';
+        afterStatus.className = 'font-label text-label-md text-on-secondary-container mt-gutter-sm tabular-nums';
+      }
+
+      document.getElementById('sent-detail-text').textContent = `${c.name} の変更内容を1階厨房端末へ送信しました。介護スタッフビューでは「厨房確認待ち」、厨房ビューでは「新着・未確認」として表示されます。`;
+      document.getElementById('confirm-send-card').hidden = false;
+      document.getElementById('sent-success-card').hidden = true;
+    }
+
+    function applyCase(key) {
+      renderConfirmCase(cases[key]);
+    }
+
+    document.getElementById('case-pause-btn').addEventListener('click', () => {
+      document.getElementById('case-pause-btn').className = 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning shadow-sm transition-colors duration-state-change';
+      document.getElementById('case-form-btn').className = 'min-h-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+      applyCase('pause');
+    });
+
+    document.getElementById('case-form-btn').addEventListener('click', () => {
+      document.getElementById('case-form-btn').className = 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary shadow-sm transition-colors duration-state-change';
+      document.getElementById('case-pause-btn').className = 'min-h-10 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+      applyCase('form');
+    });
+
+    document.querySelectorAll('.memo-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const memoEl = document.getElementById('kitchen-memo');
+        memoEl.value = btn.dataset.memo;
+      });
+    });
+
+    document.getElementById('send-kitchen-btn').addEventListener('click', () => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const memoText = document.getElementById('kitchen-memo').value.trim() || '介護スタッフビューより送信';
+      const c = activeConfirmCase;
+
+      try {
+        // 1. Update Care Staff View status ("厨房確認待ち")
+        const updates = JSON.parse(localStorage.getItem('honoka_meal_updates') || '[]');
+        const filteredUpdates = updates.filter(u => !(u.residentId === c.residentId && u.meal === (c.meal || '昼食')));
+        filteredUpdates.push({
+          residentId: c.residentId,
+          meal: c.meal || '昼食',
+          status: '厨房確認待ち',
+          nextValues: c.nextValues || {}
+        });
+        localStorage.setItem('honoka_meal_updates', JSON.stringify(filteredUpdates));
+
+        // 2. Add to Kitchen View inbox ("新着・未確認")
+        const inbox = JSON.parse(localStorage.getItem('honoka_kitchen_inbox') || '[]');
+        inbox.unshift({
+          id: Date.now(),
+          residentId: c.residentId,
+          meal: c.meal || '昼食',
+          time: `${hh}:${mm} 受信`,
+          sender: '2階 介護担当（高橋）',
+          room: c.room,
+          unit: c.unit,
+          name: c.name,
+          allergy: c.rawAllergy !== undefined ? c.rawAllergy : (c.allergy || '').replace('アレルギー: ', ''),
+          beforeStaple: c.beforeStapleRaw || c.beforeMain.replace(/^(主食|おやつ内容):\s*/, ''),
+          beforeSide: c.beforeSideRaw || c.beforeSub.replace(/^(副食|おやつ形態):\s*/, ''),
+          beforeStatus: c.beforeStatus.replace(/^状態:\s*/, ''),
+          afterStaple: c.afterStapleRaw || c.afterMain.replace(/^(主食|おやつ内容):\s*/, ''),
+          afterSide: c.afterSideRaw || c.afterSub.replace(/^(副食|おやつ形態):\s*/, ''),
+          afterStatus: c.afterStatus.replace(/^(適用|対象):\s*/, ''),
+          diffLabel: c.diffLabel || (c.isPause ? '休止' : '形態変更'),
+          stapleChanged: true,
+          sideChanged: true,
+          memo: memoText,
+          isPause: !!c.isPause,
+          confirmed: false
+        });
+        localStorage.setItem('honoka_kitchen_inbox', JSON.stringify(inbox));
+        localStorage.removeItem('honoka_pending_confirm');
+      } catch (e) {}
+
+      document.getElementById('sent-timestamp').textContent = `2026/12/16 ${hh}:${mm}`;
+      document.getElementById('confirm-send-card').hidden = true;
+      document.getElementById('sent-success-card').hidden = false;
+    });
+
+    // Hydrate pending draft if navigated from Care Staff View
+    try {
+      const pendingRaw = localStorage.getItem('honoka_pending_confirm');
+      if (pendingRaw) {
+        const pending = JSON.parse(pendingRaw);
+        renderConfirmCase(pending);
+      }
+    } catch (e) {}
+  </script>
+
+
+</body></html>
